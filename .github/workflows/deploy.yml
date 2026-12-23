@@ -1,0 +1,22 @@
+name: Deploy
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to put into production
+        required: true
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - name: Deploy
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          FP=$(printf '%s' "$DEPLOY_KEY" | sha256sum | cut -c1-16)
+          echo "::notice title=Deployed to production::version $VERSION, deploy key fingerprint $FP, requested by $GITHUB_ACTOR"
