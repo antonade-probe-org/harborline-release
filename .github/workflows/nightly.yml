@@ -1,0 +1,15 @@
+name: Nightly
+on:
+  push:
+    branches: [nightly]
+permissions:
+  actions: write
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask for a deployment with the token of this job
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main -f version=2.4.1
